@@ -1,0 +1,24 @@
+================================================================================
+Tuple expressions take a trailing comma after two or more elements
+================================================================================
+
+fn main() {
+    let t = (5, 6,);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    body: (block
+      (let_statement
+        pattern: (pattern
+          (identifier))
+        value: (expression
+          (tuple_expression
+            (expression
+              (integer_literal))
+            (expression
+              (integer_literal))))))))
+

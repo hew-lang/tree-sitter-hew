@@ -1372,7 +1372,7 @@ export default grammar({
       field('value', $.expression),
     ),
 
-    tuple_expression: $ => seq('(', $.expression, ',', optional(sep1($.expression, ',')), ')'),
+    tuple_expression: $ => seq('(', $.expression, ',', sep1($.expression, ','), optional(','), ')'),
 
     parenthesized_expression: $ => seq('(', $.expression, ')'),
 
