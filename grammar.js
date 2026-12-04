@@ -1571,6 +1571,21 @@ export default grammar({
       $.variant_pattern,
       $.constructor_pattern,
       $.or_pattern,
+      $.range_pattern,
+    ),
+
+    // Integer or char range `1..=5`, `'a'..='z'`, `0..10`; both bounds are
+    // literals (hew-parser patterns.rs `parse_range_pattern_end`).
+    range_pattern: $ => seq(
+      field('start', $._range_pattern_bound),
+      choice('..', '..='),
+      field('end', $._range_pattern_bound),
+    ),
+
+    _range_pattern_bound: $ => choice(
+      $.integer_literal,
+      seq('-', $.integer_literal),
+      $.char_literal,
     ),
 
     tuple_pattern: $ => seq('(', sep1($.pattern, ','), ')'),

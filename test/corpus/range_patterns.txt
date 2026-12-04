@@ -1,0 +1,65 @@
+==================
+Integer and char range patterns
+==================
+
+fn grade(n: i64, c: char) -> i64 {
+    match n {
+        1..=5 => 1,
+        -10..0 => 2,
+        _ => match c {
+            'a'..='z' => 3,
+            _ => 4,
+        },
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (return_type
+      (primitive_type))
+    (block
+      (match_statement
+        (match_expression
+          (expression
+            (identifier))
+          (match_arm
+            (pattern
+              (range_pattern
+                (integer_literal)
+                (integer_literal)))
+            (expression
+              (integer_literal)))
+          (match_arm
+            (pattern
+              (range_pattern
+                (integer_literal)
+                (integer_literal)))
+            (expression
+              (integer_literal)))
+          (match_arm
+            (pattern)
+            (expression
+              (match_expression
+                (expression
+                  (identifier))
+                (match_arm
+                  (pattern
+                    (range_pattern
+                      (char_literal)
+                      (char_literal)))
+                  (expression
+                    (integer_literal)))
+                (match_arm
+                  (pattern)
+                  (expression
+                    (integer_literal)))))))))))
