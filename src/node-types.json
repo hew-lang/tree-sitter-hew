@@ -2346,6 +2346,11 @@
     }
   },
   {
+    "type": "field_visibility",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "for_statement",
     "named": true,
     "fields": {
@@ -2647,7 +2652,7 @@
       },
       "yield_type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "actor_type",
@@ -2712,6 +2717,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "failure_return",
+          "named": true
+        },
         {
           "type": "parameters",
           "named": true
@@ -5292,7 +5301,7 @@
       },
       "yield_type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "actor_type",
@@ -5991,6 +6000,16 @@
           },
           {
             "type": "unit_type",
+            "named": true
+          }
+        ]
+      },
+      "visibility": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "field_visibility",
             "named": true
           }
         ]
@@ -7837,6 +7856,10 @@
   },
   {
     "type": "pool",
+    "named": false
+  },
+  {
+    "type": "private",
     "named": false
   },
   {
