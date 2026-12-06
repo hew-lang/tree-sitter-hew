@@ -1,0 +1,9 @@
+fn pick(source: Source, from: i64) -> i64 {
+//                      ^^^^ variable.parameter
+    let total = from &+ 1;
+//                  ^^ operator
+    select {
+        value from source.next() => value,
+//            ^^^^ keyword
+    }
+}
