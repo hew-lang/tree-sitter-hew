@@ -117,3 +117,27 @@ fn forward(f: fn[clone, suspends](consume Item, i64) -> Item,
             (identifier)))
         (expression
           (identifier))))))
+
+================================================================================
+A parameter may be named consume
+================================================================================
+
+fn error(consume: i64) -> i64 {
+    consume
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (return_type
+      (primitive_type))
+    (block
+      (expression_statement
+        (expression
+          (identifier))))))

@@ -444,7 +444,7 @@ export default grammar({
       seq(
         optional('consume'),
         optional('var'),
-        field('name', $.identifier),
+        field('name', choice($.identifier, alias('consume', $.identifier))),
         ':',
         field('type', $._type),
         optional(seq('=', field('default', $.expression))),
@@ -585,7 +585,6 @@ export default grammar({
     ),
 
     child_spec: $ => seq(
-      // @sync:child_kinds
       choice('child', 'pool'),
       field('name', $.identifier),
       ':',
@@ -597,6 +596,7 @@ export default grammar({
 
     child_clause: $ => choice(
       seq('count', ':', $.integer_literal),
+      // @sync:restart_permanence
       seq('restart', ':', choice('permanent', 'transient', 'temporary')),
       seq('backoff', ':', field('backoff', $.expression)),
       seq('stop', ':', $.expression),
@@ -1120,10 +1120,7 @@ export default grammar({
     // Real lexer keywords (hew-lexer lex:189-195); used as the value of the
     // `strategy:` field in a supervisor declaration body.
     supervisor_strategy_value: $ => choice(
-      'one_for_one',
-      'one_for_all',
-      'rest_for_one',
-      'simple_one_for_one',
+      'one_for_one', 'one_for_all', 'rest_for_one', 'simple_one_for_one',
     ),
 
     unary_expression: $ => prec(PREC.UNARY, seq(

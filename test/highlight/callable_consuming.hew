@@ -13,3 +13,6 @@ fn forward(f: fn(consume Item) -> Item) {
     // consume
 //     ^^^^^^^ comment
 }
+
+fn error(consume: i64) -> i64 { consume }
+//       ^^^^^^^ variable.parameter

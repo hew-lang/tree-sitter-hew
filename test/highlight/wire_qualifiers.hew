@@ -1,0 +1,10 @@
+#[wire]
+type Reading {
+    values: i64 @1 repeated since 2;
+//                 ^^^^^^^^ keyword
+//                          ^^^^^ keyword
+}
+
+fn since(repeated: i64) -> i64 { repeated }
+// ^^^^^ function
+//       ^^^^^^^^ variable.parameter
