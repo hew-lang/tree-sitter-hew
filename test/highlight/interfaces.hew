@@ -1,0 +1,11 @@
+pub interface Analyzer {
+//  ^^^^^^^^^ keyword.type
+//            ^^^^^^^^ type
+    receive fn analyze(doc: Document) -> Analysis;
+//             ^^^^^^^ function.method
+//                     ^^^ variable.parameter
+}
+
+fn interface(interface: i64) -> i64 { interface }
+// ^^^^^^^^^ function
+//           ^^^^^^^^^ variable.parameter

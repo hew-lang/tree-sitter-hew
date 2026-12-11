@@ -102,6 +102,7 @@ export default grammar({
         $.gen_function_declaration,
         $.extern_block,
         $.actor_declaration,
+        $.interface_declaration,
         $.supervisor_declaration,
         $.machine_declaration,
         $.type_alias,
@@ -527,6 +528,27 @@ export default grammar({
       ':',
       field('type', $._type),
       optional(seq('=', $.expression)),
+      ';',
+    ),
+
+    interface_declaration: $ => seq(
+      'interface',
+      field('name', $.identifier),
+      optional($.type_parameters),
+      optional(seq(':', $.trait_bounds)),
+      '{',
+      repeat($.receive_signature),
+      '}',
+    ),
+
+    receive_signature: $ => seq(
+      'receive',
+      'fn',
+      field('name', $.identifier),
+      '(',
+      optional($.parameters),
+      ')',
+      optional($.return_type),
       ';',
     ),
 

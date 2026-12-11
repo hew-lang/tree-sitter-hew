@@ -1,0 +1,115 @@
+================================================================================
+Interface signatures and contextual identifier
+================================================================================
+
+pub interface Analyzer<T>: Reader + Writer {
+    receive fn analyze(doc: T) -> Analysis fails Problem;
+    receive fn clear();
+}
+
+fn interface(interface: i64) -> i64 { interface }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (visibility)
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)))
+    (trait_bounds
+      (trait_bound
+        (identifier))
+      (trait_bound
+        (identifier)))
+    (receive_signature
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (identifier)))
+      (return_type
+        (identifier)
+        (failure_return
+          (identifier))))
+    (receive_signature
+      (identifier)))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (return_type
+      (primitive_type))
+    (block
+      (expression_statement
+        (expression
+          (identifier))))))
+
+================================================================================
+Interface rejects missing semicolon
+:error
+================================================================================
+
+interface Analyzer { receive fn clear() }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Interface rejects handler body
+:error
+================================================================================
+
+interface Analyzer { receive fn clear() {} }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Interface rejects state
+:error
+================================================================================
+
+interface Analyzer { let total: i64; }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Interface rejects generator
+:error
+================================================================================
+
+interface Analyzer { receive gen fn scan() -> i64; }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Interface rejects generic handler
+:error
+================================================================================
+
+interface Analyzer { receive fn read<T>() -> T; }
+
+--------------------------------------------------------------------------------
+
+(ERROR)
+
+================================================================================
+Interface rejects handler where clause
+:error
+================================================================================
+
+interface Analyzer { receive fn read() -> T where T: Show; }
+
+--------------------------------------------------------------------------------
+
+(ERROR)

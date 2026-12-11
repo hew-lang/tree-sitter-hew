@@ -10,6 +10,7 @@
   (trait_declaration)
   (impl_declaration)
   (actor_declaration)
+  (interface_declaration)
   (supervisor_declaration)
   (machine_declaration)
   (extern_block)
