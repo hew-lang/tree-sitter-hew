@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-hew
 HOMEPAGE_URL := https://github.com/tree-sitter/tree-sitter-hew
-VERSION := 1.4.6
+VERSION := 1.4.7
 
 # repository
 SRC_DIR := src

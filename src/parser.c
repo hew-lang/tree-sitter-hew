@@ -256650,7 +256650,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_hew(void) {
     .metadata = {
       .major_version = 1,
       .minor_version = 4,
-      .patch_version = 6,
+      .patch_version = 7,
     },
   };
   return &language;
