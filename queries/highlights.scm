@@ -127,6 +127,9 @@
 (receive_function
   name: (identifier) @function.method)
 
+(receive_signature
+  name: (identifier) @function.method)
+
 (receive_gen_function
   name: (identifier) @function.method)
 
@@ -183,6 +186,10 @@
 
 (impl_declaration
   self_type: (identifier) @type)
+
+(interface_declaration
+  "interface" @keyword.type
+  name: (identifier) @type)
 
 (actor_declaration
   name: (identifier) @type)

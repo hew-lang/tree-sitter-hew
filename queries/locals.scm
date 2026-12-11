@@ -10,6 +10,7 @@
 (lambda) @local.scope
 (actor_expression) @local.scope
 (receive_function) @local.scope
+(receive_signature) @local.scope
 (receive_gen_function) @local.scope
 (match_arm) @local.scope
 (if_expression) @local.scope
