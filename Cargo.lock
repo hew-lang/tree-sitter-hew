@@ -190,7 +190,7 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-hew"
-version = "1.4.7"
+version = "1.4.8"
 dependencies = [
  "cc",
  "tree-sitter",
