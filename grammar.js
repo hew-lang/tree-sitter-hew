@@ -428,7 +428,7 @@ export default grammar({
       field('body', $.block),
     ),
 
-    parameters: $ => sep1($.parameter, ','),
+    parameters: $ => seq(sep1($.parameter, ','), optional(',')),
 
     // Param (hew-parser `parse_params_with_implicit_self_and_context`) admits
     // `consume` and then `var`, independently and in that order. `consume` is

@@ -1,0 +1,53 @@
+================================================================================
+A final comma after a parameter in a function or receiver
+================================================================================
+
+fn read_number(
+    radix: i64,
+    allow_leading_zero: bool,
+) {}
+
+actor Reader {
+    receive fn accept(count: i64,) {}
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (block))
+  (actor_declaration
+    (identifier)
+    (receive_function
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (primitive_type)))
+      (block))))
+
+================================================================================
+A second comma after the last parameter is an error
+================================================================================
+
+fn broken(value: i64,,) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (ERROR)
+    (block)))
