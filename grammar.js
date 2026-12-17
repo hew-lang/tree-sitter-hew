@@ -802,10 +802,12 @@ export default grammar({
       'fn',
       field('name', $.identifier),
       '(',
-      optional($.parameters),
+      optional(choice(
+        seq(sep1($.parameter, ','), ',', '...'),
+        $.parameters,
+      )),
       ')',
       optional($.return_type),
-      optional('...'),
       ';',
     ),
 

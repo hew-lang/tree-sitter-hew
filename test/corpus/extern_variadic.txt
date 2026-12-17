@@ -1,0 +1,44 @@
+==================
+Variadic extern function
+==================
+
+extern "C" {
+    fn printf(fmt: *const u8, ...) -> i32;
+}
+
+---
+
+(source_file
+  (extern_block
+    (string_literal
+      (string_content))
+    (extern_function
+      name: (identifier)
+      (parameter
+        name: (identifier)
+        type: (pointer_type
+          (primitive_type)))
+      (return_type
+        (primitive_type)))))
+
+==================
+Variadic extern with retired post-return ellipsis fails
+:error
+==================
+
+extern "C" {
+    fn printf(fmt: *const u8) -> i32 ...;
+}
+
+---
+
+==================
+Variadic extern with retired bare dot-dot fails
+:error
+==================
+
+extern "C" {
+    fn printf(fmt: *const u8 ..) -> i32;
+}
+
+---
