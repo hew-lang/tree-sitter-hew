@@ -287,3 +287,5 @@
 ; ---- Structured concurrency and recovery ----
 (fork_expression "fork" @keyword)
 (handle_expression "handle" @keyword error: (identifier) @variable.definition)
+
+(regex_pattern binding: (identifier) @variable)

@@ -10299,6 +10299,35 @@
         {
           "type": "SYMBOL",
           "name": "range_pattern"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "regex_pattern"
+        }
+      ]
+    },
+    "regex_pattern": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "regex",
+          "content": {
+            "type": "SYMBOL",
+            "name": "regex_literal"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "as"
+        },
+        {
+          "type": "FIELD",
+          "name": "binding",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
         }
       ]
     },

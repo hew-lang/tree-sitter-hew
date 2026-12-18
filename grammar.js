@@ -1607,6 +1607,15 @@ export default grammar({
       $.constructor_pattern,
       $.or_pattern,
       $.range_pattern,
+      $.regex_pattern,
+    ),
+
+    // A regex arm binds one match object: `re"^(?P<x>a*)$" as m => m.x`
+    // (hew-parser patterns.rs; named groups are fields of `m`).
+    regex_pattern: $ => seq(
+      field('regex', $.regex_literal),
+      'as',
+      field('binding', $.identifier),
     ),
 
     // Integer or char range `1..=5`, `'a'..='z'`, `0..10`; both bounds are

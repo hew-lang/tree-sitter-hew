@@ -63,3 +63,45 @@ fn grade(n: i64, c: char) -> i64 {
                   (pattern)
                   (expression
                     (integer_literal)))))))))))
+
+================================================================================
+Regex arm binds one match object
+================================================================================
+
+fn f(s: string) -> string {
+    match s {
+        re"^(?P<x>a*)$" as m => m.x,
+        _ => "",
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (return_type
+      (primitive_type))
+    (block
+      (match_statement
+        (match_expression
+          (expression
+            (identifier))
+          (match_arm
+            (pattern
+              (regex_pattern
+                (regex_literal)
+                (identifier)))
+            (expression
+              (field_expression
+                (expression
+                  (identifier))
+                (identifier))))
+          (match_arm
+            (pattern)
+            (expression
+              (string_literal))))))))
