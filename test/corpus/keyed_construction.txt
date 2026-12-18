@@ -57,7 +57,7 @@ Supervisor child keys in braces
 supervisor RoleBranch(plan: Plan) {
     strategy: one_for_one;
     child role: RoleWorker { plan } restart: transient;
-    pool workers: Worker { id: 0 } count: 4;
+    children workers: Worker { id: 0 } count: 4;
 }
 
 --------------------------------------------------------------------------------
@@ -87,7 +87,8 @@ supervisor RoleBranch(plan: Plan) {
           (expression
             (integer_literal))))
       (child_clause
-        (integer_literal)))))
+        (expression
+          (integer_literal))))))
 
 ================================================================================
 Transition head binds event fields in braces

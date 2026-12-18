@@ -6,7 +6,7 @@
   "loop" "break" "continue" "in" "spawn" "await" "select" "race"
   "import" "extern" "gen" "yield" "scope" "move" "fork"
   "type" "where" "dyn" "unsafe" "defer" "macro"
-  "init" "child" "pool" "restart" "wired_to"
+  "init" "child" "children" "restart" "wired_to"
   "package" "after"
   "reserved" "optional" "deprecated" "default"
 ] @keyword
@@ -24,7 +24,7 @@
 (failure_return "fails" @keyword)
 (return_error_expression "error" @keyword)
 (defer_statement "err" @keyword)
-(child_clause ["count" "stop" "backoff"] @keyword)
+(child_clause ["count" "max" "stop" "backoff"] @keyword)
 (wire_attribute ["repeated" "since"] @keyword)
 (supervisor_field "backoff" @keyword)
 

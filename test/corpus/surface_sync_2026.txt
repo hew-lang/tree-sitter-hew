@@ -818,7 +818,7 @@ supervisor Tree {
     strategy: one_for_one;
     intensity: 3 within 10s;
     child w1: Worker { id: 1 } restart: permanent;
-    pool workers: Worker count: 4 stop: 5s;
+    children workers: Worker {} count: 4 stop: 5s;
     child last: Worker;
 }
 
@@ -844,8 +844,10 @@ supervisor Tree {
     (child_spec
       (identifier)
       (identifier)
+      (spawn_keys)
       (child_clause
-        (integer_literal))
+        (expression
+          (integer_literal)))
       (child_clause
         (expression
           (duration_literal))))

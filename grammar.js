@@ -612,8 +612,10 @@ export default grammar({
       seq('backoff', ':', field('backoff', $.expression), ';'),
     ),
 
+    // A `children` set holds members started at run time
+    // (hew-parser actor_machine_supervisor.rs `parse_supervisor_decl`).
     child_spec: $ => seq(
-      choice('child', 'pool'),
+      choice('child', 'children'),
       field('name', $.identifier),
       ':',
       field('actor', $._type),
@@ -623,7 +625,8 @@ export default grammar({
     ),
 
     child_clause: $ => choice(
-      seq('count', ':', $.integer_literal),
+      seq('count', ':', field('count', $.expression)),
+      seq('max', ':', field('max', $.expression)),
       // @sync:restart_permanence
       seq('restart', ':', choice('permanent', 'transient', 'temporary')),
       seq('backoff', ':', field('backoff', $.expression)),
@@ -1156,7 +1159,7 @@ export default grammar({
     // Real lexer keywords (hew-lexer lex:189-195); used as the value of the
     // `strategy:` field in a supervisor declaration body.
     supervisor_strategy_value: $ => choice(
-      'one_for_one', 'one_for_all', 'rest_for_one', 'simple_one_for_one',
+      'one_for_one', 'one_for_all', 'rest_for_one',
     ),
 
     unary_expression: $ => prec(PREC.UNARY, seq(
@@ -1507,11 +1510,10 @@ export default grammar({
     ),
 
     // Keys of a spawn or supervisor child, keyed like a record literal:
-    // `{ key: value, key }`. An empty list is written without braces.
+    // `{ key: value, key }`. Braces may be empty, as in `spawn jobs.workers {}`.
     spawn_keys: $ => seq(
       '{',
-      sep1($.field_initializer, ','),
-      optional(','),
+      optional(seq(sep1($.field_initializer, ','), optional(','))),
       '}',
     ),
 
