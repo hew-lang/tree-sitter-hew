@@ -14,12 +14,88 @@ extern "C" {
       (string_content))
     (extern_function
       name: (identifier)
-      (parameter
-        name: (identifier)
-        type: (pointer_type
-          (primitive_type)))
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (pointer_type
+            (primitive_type))))
       (return_type
         (primitive_type)))))
+
+==================
+Variadic extern with the default ABI
+==================
+
+extern { fn f(a: i32, ...); }
+
+---
+
+(source_file
+  (extern_block
+    (extern_function
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (primitive_type))))))
+
+==================
+Variadic extern with a raw string ABI
+==================
+
+extern r"C" { fn f(a: i32, ...); }
+
+---
+
+(source_file
+  (extern_block
+    (raw_string_literal)
+    (extern_function
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (primitive_type))))))
+
+==================
+Fixed and variadic extern parameters with modifiers
+==================
+
+extern {
+    #[offload]
+    fn fixed(consume var a: i32,) -> i32;
+    fn variadic(consume a: i32, var b: i32, consume: i32, ...);
+    fn empty();
+}
+
+---
+
+(source_file
+  (extern_block
+    (attribute
+      name: (identifier))
+    (extern_function
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (primitive_type)))
+      (return_type
+        (primitive_type)))
+    (extern_function
+      name: (identifier)
+      (parameters
+        (parameter
+          name: (identifier)
+          type: (primitive_type))
+        (parameter
+          name: (identifier)
+          type: (primitive_type))
+        (parameter
+          name: (identifier)
+          type: (primitive_type))))
+    (extern_function
+      name: (identifier))))
 
 ==================
 Variadic extern with retired post-return ellipsis fails
@@ -40,5 +116,132 @@ Variadic extern with retired bare dot-dot fails
 extern "C" {
     fn printf(fmt: *const u8 ..) -> i32;
 }
+
+---
+
+==================
+Extern parameters require a type
+:error
+==================
+
+extern { fn f(a, ...); }
+
+---
+
+==================
+Extern functions reject receivers
+:error
+==================
+
+extern { fn f(self, ...); }
+
+---
+
+==================
+Extern functions reject typed self
+:error
+==================
+
+extern { fn f(self: i32, ...); }
+
+---
+
+==================
+Fixed extern functions reject mutable receivers
+:error
+==================
+
+extern { fn f(var self); }
+
+---
+
+==================
+Extern functions reject default arguments
+:error
+==================
+
+extern { fn f(a: i32 = 0, ...); }
+
+---
+
+==================
+Fixed extern functions reject default arguments
+:error
+==================
+
+extern { fn f(a: i32 = 0); }
+
+---
+
+==================
+Extern functions reject a short fails clause
+:error
+==================
+
+extern { fn f(a: i32, ...) fails E; }
+
+---
+
+==================
+Extern functions reject fails after a return type
+:error
+==================
+
+extern { fn f(a: i32, ...) -> i32 fails E; }
+
+---
+
+==================
+A variadic marker cannot take a trailing comma
+:error
+==================
+
+extern { fn f(a: i32, ...,); }
+
+---
+
+==================
+A variadic marker requires a named parameter
+:error
+==================
+
+extern { fn f(...); }
+
+---
+
+==================
+A variadic marker requires a preceding comma
+:error
+==================
+
+extern { fn f(a: i32 ...); }
+
+---
+
+==================
+Extern blocks reject public visibility
+:error
+==================
+
+pub extern "C" { fn f(); }
+
+---
+
+==================
+Extern blocks reject package visibility
+:error
+==================
+
+package extern "C" { fn f(); }
+
+---
+
+==================
+Extern blocks reject function attributes on the block
+:error
+==================
+
+#[offload]
+extern "C" { fn f(); }
 
 ---

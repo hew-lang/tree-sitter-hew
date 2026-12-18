@@ -2164,7 +2164,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "attribute",
@@ -2172,6 +2172,10 @@
         },
         {
           "type": "extern_function",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
           "named": true
         },
         {
@@ -2200,10 +2204,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "parameter",
-          "named": true
-        },
         {
           "type": "parameters",
           "named": true
