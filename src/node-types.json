@@ -4502,15 +4502,32 @@
   {
     "type": "mailbox_declaration",
     "named": true,
-    "fields": {},
+    "fields": {
+      "capacity": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "integer_literal",
+            "named": true
+          }
+        ]
+      },
+      "waiters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "integer_literal",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
-        {
-          "type": "integer_literal",
-          "named": true
-        },
         {
           "type": "overflow_policy",
           "named": true
@@ -8182,6 +8199,10 @@
     "named": false
   },
   {
+    "type": "unbounded",
+    "named": false
+  },
+  {
     "type": "unsafe",
     "named": false
   },
@@ -8191,6 +8212,10 @@
   },
   {
     "type": "var",
+    "named": false
+  },
+  {
+    "type": "waiters",
     "named": false
   },
   {

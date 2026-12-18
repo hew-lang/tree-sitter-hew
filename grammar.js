@@ -511,8 +511,14 @@ export default grammar({
 
     mailbox_declaration: $ => seq(
       'mailbox',
-      $.integer_literal,
-      optional($.overflow_policy),
+      choice(
+        seq(
+          field('capacity', $.integer_literal),
+          optional(seq('waiters', field('waiters', $.integer_literal))),
+          optional($.overflow_policy),
+        ),
+        'unbounded',
+      ),
       ';',
     ),
 

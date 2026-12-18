@@ -49,7 +49,7 @@
 [
   "state" "on" "when"
   "events" "emits" "reenter" "entry" "exit" "emit" "initial"
-  "mailbox" "overflow" "strategy" "intensity" "within"
+  "mailbox" "waiters" "unbounded" "overflow" "strategy" "intensity" "within"
 ] @keyword
 
 (machine_state "final" @keyword)

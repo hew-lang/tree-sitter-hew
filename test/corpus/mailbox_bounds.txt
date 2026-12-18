@@ -1,0 +1,25 @@
+==================
+Mailbox queue and waiter bounds
+==================
+
+actor Worker {
+    mailbox 256 waiters 32 overflow block;
+}
+
+actor Firehose {
+    mailbox unbounded;
+}
+
+---
+
+(source_file
+  (actor_declaration
+    name: (identifier)
+    (mailbox_declaration
+      capacity: (integer_literal)
+      waiters: (integer_literal)
+      (overflow_policy
+        (overflow_kind))))
+  (actor_declaration
+    name: (identifier)
+    (mailbox_declaration)))
