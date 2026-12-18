@@ -1034,6 +1034,7 @@ export default grammar({
       $.if_expression,
       $.match_expression,
       $.scope_expression,
+      $.with_expression,
       $.unsafe_expression,
       $.select_expression,
       prec(PREC.TASK, seq('fork', $.block)),
@@ -1087,6 +1088,7 @@ export default grammar({
     block_like_statement: $ => prec.dynamic(1, choice(
       $.unsafe_expression,
       $.scope_expression,
+      $.with_expression,
       $.select_expression,
       alias(prec(PREC.TASK, seq('fork', $.block)), $.fork_expression),
       $.gen_block_expression,
@@ -1147,6 +1149,7 @@ export default grammar({
       $.select_expression,
       $.race_expression,
       $.scope_expression,
+      $.with_expression,
       alias('error', $.identifier),
       $.gen_block_expression,
       $.qualified_expression,
@@ -1569,6 +1572,24 @@ export default grammar({
       'scope',
       optional(seq('within', field('duration', $.expression))),
       field('body', $.block),
+    ),
+
+    // `with k: v, ... { }` and `with (k: v, ...) { }` attach caller metadata
+    // under `MetaKey<T>` constants to every call inside the block
+    // (HEW-SPEC-2026 §2.1.4). Both spellings parse to one node.
+    with_expression: $ => seq(
+      'with',
+      choice(
+        seq('(', sep1($.meta_binding, ','), optional(','), ')'),
+        sep1($.meta_binding, ','),
+      ),
+      field('body', $.block),
+    ),
+
+    meta_binding: $ => seq(
+      field('key', choice($.identifier, $.path_expression)),
+      ':',
+      field('value', $.expression),
     ),
 
     race_expression: $ => seq(

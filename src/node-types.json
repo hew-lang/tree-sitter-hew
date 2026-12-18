@@ -1141,6 +1141,10 @@
         {
           "type": "unsafe_expression",
           "named": true
+        },
+        {
+          "type": "with_expression",
+          "named": true
         }
       ]
     }
@@ -2150,6 +2154,10 @@
         },
         {
           "type": "unsafe_expression",
+          "named": true
+        },
+        {
+          "type": "with_expression",
           "named": true
         },
         {
@@ -4622,6 +4630,10 @@
           {
             "type": "unsafe_expression",
             "named": true
+          },
+          {
+            "type": "with_expression",
+            "named": true
           }
         ]
       }
@@ -4670,6 +4682,36 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "meta_binding",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -5727,6 +5769,10 @@
           },
           {
             "type": "unsafe_expression",
+            "named": true
+          },
+          {
+            "type": "with_expression",
             "named": true
           }
         ]
@@ -7356,6 +7402,32 @@
     }
   },
   {
+    "type": "with_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "meta_binding",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "yield_expression",
     "named": true,
     "fields": {},
@@ -8158,6 +8230,10 @@
   },
   {
     "type": "wired_to",
+    "named": false
+  },
+  {
+    "type": "with",
     "named": false
   },
   {

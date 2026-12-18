@@ -4,7 +4,7 @@
 [
   "fn" "let" "var" "const" "mut" "pub" "return" "if" "else" "match" "for" "while"
   "loop" "break" "continue" "in" "spawn" "await" "select" "race"
-  "import" "extern" "gen" "yield" "scope" "move" "fork"
+  "import" "extern" "gen" "yield" "scope" "with" "move" "fork"
   "type" "where" "dyn" "unsafe" "defer" "macro"
   "init" "child" "children" "restart" "wired_to"
   "package" "after"

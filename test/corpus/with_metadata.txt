@@ -1,0 +1,51 @@
+================================================================================
+With metadata scopes
+================================================================================
+
+fn main() {
+    with TENANT: 42, auth.REGION: "eu" {
+        store.read();
+    }
+    let r = with (TENANT: t,) { store.read() };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    body: (block
+      (block_like_statement
+        (with_expression
+          (meta_binding
+            key: (identifier)
+            value: (expression
+              (integer_literal)))
+          (meta_binding
+            key: (path_expression
+              (identifier)
+              (identifier))
+            value: (expression
+              (string_literal
+                (string_content))))
+          body: (block
+            (expression_statement
+              (expression
+                (method_call_expression
+                  object: (identifier)
+                  method: (identifier)))))))
+      (let_statement
+        pattern: (pattern
+          (identifier))
+        value: (expression
+          (with_expression
+            (meta_binding
+              key: (identifier)
+              value: (expression
+                (identifier)))
+            body: (block
+              (expression_statement
+                (expression
+                  (method_call_expression
+                    object: (identifier)
+                    method: (identifier)))))))))))
