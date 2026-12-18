@@ -118,6 +118,9 @@
 (function_declaration
   name: (identifier) @function)
 
+(extern_function
+  name: (identifier) @function)
+
 (gen_function_declaration
   name: (identifier) @function)
 
@@ -260,7 +263,7 @@
 ; ---- Operators ----
 [
   "+" "-" "*" "/" "%" "!" "=" "==" "!=" "<" "<=" ">" ">=" "&&" "||"
-  "+=" "-=" "*=" "/=" "%=" ".." "..=" "=>" "->" "?" "?." "??"
+  "+=" "-=" "*=" "/=" "%=" ".." "..=" "..." "=>" "->" "?" "?." "??"
   "<<" ">>" "&=" "|=" "^=" "<<=" ">>="
   "&" "|" "^" "~" "is" "&+" "&-" "&*"
 ] @operator

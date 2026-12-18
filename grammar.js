@@ -37,6 +37,12 @@ export default grammar({
 
   word: $ => $.identifier,
 
+  // A typed parameter cannot be named `self`, even without a receiver rule.
+  reserved: {
+    global: _ => [],
+    parameter: _ => ['self'],
+  },
+
   // Inlining keeps each operator's precedence on its right operand.
   inline: $ => [$._binary_operand],
 
@@ -81,14 +87,14 @@ export default grammar({
   ],
 
   rules: {
-    source_file: $ => repeat($._item),
+    // Extern blocks take neither visibility nor attributes. Attributes belong
+    // on the function declarations inside the block.
+    source_file: $ => repeat(choice($._item, $.extern_block)),
 
     // ---- Items ----
 
     _item: $ => seq(
       repeat($.attribute),
-      // Visibility is hoisted to item level per spec grammar.ebnf:27
-      //   Item = Attribute* Visibility? ( Import | ConstDecl | ... )
       optional($.visibility),
       choice(
         $.import_declaration,
@@ -100,7 +106,6 @@ export default grammar({
         $.impl_declaration,
         $.function_declaration,
         $.gen_function_declaration,
-        $.extern_block,
         $.actor_declaration,
         $.interface_declaration,
         $.supervisor_declaration,
@@ -442,14 +447,15 @@ export default grammar({
     // with a fix-it and `this` is an ordinary identifier.
     parameter: $ => choice(
       $.self_parameter,
-      seq(
-        optional('consume'),
-        optional('var'),
-        field('name', choice($.identifier, alias('consume', $.identifier))),
-        ':',
-        field('type', $._type),
-        optional(seq('=', field('default', $.expression))),
-      ),
+      seq($._typed_parameter, optional(seq('=', field('default', $.expression)))),
+    ),
+
+    _typed_parameter: $ => seq(
+      optional('consume'),
+      optional('var'),
+      field('name', choice(reserved('parameter', $.identifier), alias('consume', $.identifier))),
+      ':',
+      field('type', $._type),
     ),
 
     self_parameter: $ => seq(
@@ -789,7 +795,7 @@ export default grammar({
 
     extern_block: $ => seq(
       'extern',
-      $.string_literal,
+      optional(choice($.string_literal, $.raw_string_literal)),
       '{',
       // Current stdlib extern blocks permit function attributes such as
       // `#[runtime_capability(...)]`; keeping attributes inside the block is
@@ -802,12 +808,20 @@ export default grammar({
       'fn',
       field('name', $.identifier),
       '(',
-      optional($.parameters),
+      optional(alias($._extern_parameters, $.parameters)),
       ')',
-      optional($.return_type),
-      optional('...'),
+      optional(alias($._extern_return_type, $.return_type)),
       ';',
     ),
+
+    // Only a fixed list may end in a comma. A variadic marker must follow
+    // at least one typed parameter and end the list.
+    _extern_parameters: $ => seq(
+      sep1(alias($._typed_parameter, $.parameter), ','),
+      optional(seq(',', optional('...'))),
+    ),
+
+    _extern_return_type: $ => seq('->', $._type),
 
     // ---- Types ----
 

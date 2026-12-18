@@ -1,0 +1,11 @@
+extern r"C" {
+//     ^^^^ string
+    fn printf(fmt: *const u8, ...) -> i32;
+//     ^^^^^^ function
+//            ^^^ variable.parameter
+//                            ^^^ operator
+    fn release(consume item: Handle,);
+//     ^^^^^^^ function
+//             ^^^^^^^ keyword
+//                     ^^^^ variable.parameter
+}
