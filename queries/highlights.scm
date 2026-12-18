@@ -19,7 +19,7 @@
 ; anonymous token here never touches `x.clone()`, `fn clone()`, or `clone(args)`,
 ; where `clone` stays an ordinary identifier.
 (clone_expression "clone" @keyword.operator)
-(callable_capabilities ["var" "once" "clone" "suspends"] @keyword)
+(callable_capabilities ["var" "once" "clone" "send" "suspends" "nowait"] @keyword)
 (trait_method_effect "suspends" @keyword)
 (failure_return "fails" @keyword)
 (return_error_expression "error" @keyword)

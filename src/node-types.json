@@ -7949,6 +7949,10 @@
     "named": true
   },
   {
+    "type": "nowait",
+    "named": false
+  },
+  {
     "type": "on",
     "named": false
   },
@@ -8047,6 +8051,10 @@
   {
     "type": "self",
     "named": true
+  },
+  {
+    "type": "send",
+    "named": false
   },
   {
     "type": "since",

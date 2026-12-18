@@ -935,9 +935,10 @@ export default grammar({
 
     // Bracketed callable qualifiers (hew-parser/src/parser/types.rs
     // `parse_callable_qualifiers`): `var` or `once` (call mode, at most one),
-    // `clone` and `suspends`, comma-separated in any order, e.g.
-    // `fn[once, suspends](i64) -> i64`. Only `var` is reserved elsewhere.
-    callable_capabilities: $ => seq('[', sep1(choice('var', 'once', 'clone', 'suspends'), ','), ']'),
+    // `clone`, `send`, and `suspends` or `nowait`, comma-separated in any
+    // order, e.g. `fn[once, suspends](i64) -> i64` or `fn[send, nowait]()`.
+    // Only `var` is reserved elsewhere.
+    callable_capabilities: $ => seq('[', sep1(choice('var', 'once', 'clone', 'send', 'suspends', 'nowait'), ','), ']'),
 
     // *const T / *mut T — raw pointer types. Real but FFI/unsafe-scoped; *var T is legacy and rejected.
     pointer_type: $ => seq('*', choice('const', 'mut'), $._type),

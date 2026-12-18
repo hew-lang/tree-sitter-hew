@@ -5884,7 +5884,15 @@
                 },
                 {
                   "type": "STRING",
+                  "value": "send"
+                },
+                {
+                  "type": "STRING",
                   "value": "suspends"
+                },
+                {
+                  "type": "STRING",
+                  "value": "nowait"
                 }
               ]
             },
@@ -5914,7 +5922,15 @@
                       },
                       {
                         "type": "STRING",
+                        "value": "send"
+                      },
+                      {
+                        "type": "STRING",
                         "value": "suspends"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "nowait"
                       }
                     ]
                   }

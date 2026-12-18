@@ -139,3 +139,33 @@ fn main() { capture(1); }
             (call_argument
               (expression
                 (integer_literal)))))))))
+
+================================================================================
+Send and nowait callable qualifiers
+================================================================================
+
+#[nowait]
+fn tick(f: fn[send](i64) -> i64, g: fn[send, nowait]() -> i64) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (attribute
+    (identifier))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (function_type
+          (callable_capabilities)
+          (primitive_type)
+          (return_type
+            (primitive_type))))
+      (parameter
+        (identifier)
+        (function_type
+          (callable_capabilities)
+          (return_type
+            (primitive_type)))))
+    (block)))
