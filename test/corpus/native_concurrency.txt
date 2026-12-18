@@ -1,5 +1,5 @@
 ================================================================================
-Race composes with a scope deadline and fallible return
+first_ok composes with a scope deadline and fallible return
 ================================================================================
 
 fn work(value: i64) -> i64 fails Error {
@@ -8,7 +8,7 @@ fn work(value: i64) -> i64 fails Error {
 
 fn main() {
     scope within 2s {
-        let winner = await race [work(1), work(2),];
+        let winner = first_ok([|| work(1), || work(2),])?;
         let task = fork work(winner);
         await task
     } handle failure {
@@ -48,23 +48,32 @@ fn main() {
                     (pattern
                       (identifier))
                     (expression
-                      (await_expression
+                      (try_expression
                         (expression
-                          (race_expression
+                          (call_expression
                             (expression
-                              (call_expression
-                                (expression
-                                  (identifier))
-                                (call_argument
+                              (identifier))
+                            (call_argument
+                              (expression
+                                (array_expression
                                   (expression
-                                    (integer_literal)))))
-                            (expression
-                              (call_expression
-                                (expression
-                                  (identifier))
-                                (call_argument
+                                    (lambda
+                                      (expression
+                                        (call_expression
+                                          (expression
+                                            (identifier))
+                                          (call_argument
+                                            (expression
+                                              (integer_literal)))))))
                                   (expression
-                                    (integer_literal))))))))))
+                                    (lambda
+                                      (expression
+                                        (call_expression
+                                          (expression
+                                            (identifier))
+                                          (call_argument
+                                            (expression
+                                              (integer_literal)))))))))))))))
                   (let_statement
                     (pattern
                       (identifier))
@@ -248,11 +257,10 @@ fn main() { let winner = race { first(), second(), }; }
 
 
 ================================================================================
-Propagation applies after awaiting a race or a saved task
+Propagation applies after awaiting a saved task
 ================================================================================
 
 fn main() {
-    await race [first(), second()]?;
     await pending?;
 }
 
@@ -262,21 +270,6 @@ fn main() {
   (function_declaration
     (identifier)
     (block
-      (expression_statement
-        (expression
-          (try_expression
-            (expression
-              (await_expression
-                (expression
-                  (race_expression
-                    (expression
-                      (call_expression
-                        (expression
-                          (identifier))))
-                    (expression
-                      (call_expression
-                        (expression
-                          (identifier)))))))))))
       (expression_statement
         (expression
           (try_expression

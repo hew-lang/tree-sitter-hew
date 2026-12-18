@@ -2093,10 +2093,6 @@
           "named": true
         },
         {
-          "type": "race_expression",
-          "named": true
-        },
-        {
           "type": "raw_string_literal",
           "named": true
         },
@@ -5245,21 +5241,6 @@
     }
   },
   {
-    "type": "race_expression",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "range_argument",
     "named": true,
     "fields": {
@@ -8066,10 +8047,6 @@
   },
   {
     "type": "pub",
-    "named": false
-  },
-  {
-    "type": "race",
     "named": false
   },
   {

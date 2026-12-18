@@ -1147,7 +1147,6 @@ export default grammar({
       $.match_expression,
       $.actor_expression,
       $.select_expression,
-      $.race_expression,
       $.scope_expression,
       $.with_expression,
       alias('error', $.identifier),
@@ -1590,10 +1589,6 @@ export default grammar({
       field('key', choice($.identifier, $.path_expression)),
       ':',
       field('value', $.expression),
-    ),
-
-    race_expression: $ => seq(
-      'race', '[', optional(seq(sep1($.expression, ','), optional(','))), ']',
     ),
 
     fork_expression: $ => prec.right(PREC.TASK, seq('fork', choice($.expression, $.block))),
