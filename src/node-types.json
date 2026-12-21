@@ -4508,7 +4508,33 @@
         "required": false,
         "types": [
           {
-            "type": "integer_literal",
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "mailbox_field",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mailbox_field",
+    "named": true,
+    "fields": {
+      "capacity": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
             "named": true
           }
         ]
@@ -4518,7 +4544,7 @@
         "required": false,
         "types": [
           {
-            "type": "integer_literal",
+            "type": "expression",
             "named": true
           }
         ]
@@ -4529,7 +4555,7 @@
       "required": false,
       "types": [
         {
-          "type": "overflow_policy",
+          "type": "overflow_kind",
           "named": true
         }
       ]
@@ -4870,30 +4896,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "overflow_kind",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "overflow_policy",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "overflow_kind",
           "named": true
         }
       ]
@@ -5464,6 +5471,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "failure_return",
+          "named": true
+        },
         {
           "type": "parameters",
           "named": true
@@ -6313,7 +6324,7 @@
         "required": false,
         "types": [
           {
-            "type": "integer_literal",
+            "type": "expression",
             "named": true
           }
         ]
@@ -6333,7 +6344,7 @@
         "required": false,
         "types": [
           {
-            "type": "duration_literal",
+            "type": "expression",
             "named": true
           }
         ]
@@ -7698,6 +7709,10 @@
     "named": false
   },
   {
+    "type": "capacity",
+    "named": false
+  },
+  {
     "type": "char",
     "named": false
   },
@@ -8067,6 +8082,10 @@
     "named": false
   },
   {
+    "type": "race",
+    "named": false
+  },
+  {
     "type": "raw_string_literal",
     "named": true
   },
@@ -8120,6 +8139,10 @@
   },
   {
     "type": "send",
+    "named": false
+  },
+  {
+    "type": "simple_one_for_one",
     "named": false
   },
   {

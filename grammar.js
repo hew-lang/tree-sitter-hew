@@ -30,6 +30,10 @@ const PREC = {
   FIELD: 20,      // field access (same left-associative postfix tier)
 };
 
+// Retired keywords remain reserved. Macro token trees can still carry them
+// verbatim, but `race [call()]` must not parse as an indexed identifier.
+const retired = ['race', 'simple_one_for_one'];
+
 export default grammar({
   name: "hew",
 
@@ -39,8 +43,8 @@ export default grammar({
 
   // A typed parameter cannot be named `self`, even without a receiver rule.
   reserved: {
-    global: _ => [],
-    parameter: _ => ['self'],
+    global: _ => retired,
+    parameter: _ => ['self', ...retired],
   },
 
   // Inlining keeps each operator's precedence on its right operand.
@@ -152,7 +156,7 @@ export default grammar({
 
     // Expansion owns fragment and repetition checks; these remain balanced tokens.
     _macro_token: $ => choice(
-      $.token_tree, $.macro_variable, $.identifier, $._literal,
+      $.token_tree, $.macro_variable, $.identifier, $._literal, ...retired,
       alias($.macro_interpolated_string, $.interpolated_string),
       ',', ';', ':', '.', '@', '#', '$',
       '+', '-', '*', '/', '%', '!', '~', '&', '|', '^',
@@ -512,25 +516,26 @@ export default grammar({
     mailbox_declaration: $ => seq(
       'mailbox',
       choice(
-        seq(
-          field('capacity', $.integer_literal),
-          optional(seq('waiters', field('waiters', $.integer_literal))),
-          optional($.overflow_policy),
-        ),
-        'unbounded',
+        seq('unbounded', ';'),
+        seq(field('capacity', $.expression), ';'),
+        seq('{', repeat1($.mailbox_field), '}'),
       ),
-      ';',
     ),
 
-    overflow_policy: $ => seq(
-      'overflow',
-      $.overflow_kind,
+    mailbox_field: $ => seq(
+      choice(
+        seq('capacity', ':', field('capacity', $.expression)),
+        seq('waiters', ':', field('waiters', $.expression)),
+        seq('overflow', ':', $.overflow_kind),
+        seq('fallback', ':', choice('drop_new', 'drop_old', 'fail')),
+      ),
+      ';',
     ),
 
     // @sync:overflow_kinds
     overflow_kind: $ => choice(
       'block', 'drop_new', 'drop_old', 'fail',
-      seq('coalesce', '(', $.identifier, ')', optional(seq('fallback', $.overflow_kind))),
+      seq('coalesce', '(', $.identifier, ')'),
     ),
 
     // Actor state uses the same declaration terminator as record fields.
@@ -586,7 +591,10 @@ export default grammar({
       '(',
       optional($.parameters),
       ')',
-      optional(seq('->', field('yield_type', $._type))),
+      optional(choice(
+        seq('->', field('yield_type', $._type), optional($.failure_return)),
+        $.failure_return,
+      )),
       optional($.where_clause),
       field('body', $.block),
     ),
@@ -607,14 +615,9 @@ export default grammar({
       '}',
     ),
 
-    // SupervisorField (spec grammar.ebnf:142-144):
-    //   "strategy" ":" SupervisorStrategy
-    //   "intensity" ":" IntLit "within" DurationLit
-    //   "backoff" ":" Expression
-    // `within` is a contextual keyword used only here. DurationLit is reused.
     supervisor_field: $ => choice(
       seq('strategy', ':', field('strategy', $.supervisor_strategy_value), ';'),
-      seq('intensity', ':', field('restarts', $.integer_literal), 'within', field('window', $.duration_literal), ';'),
+      seq('intensity', ':', field('restarts', $.expression), 'within', field('window', $.expression), ';'),
       seq('backoff', ':', field('backoff', $.expression), ';'),
     ),
 
@@ -944,7 +947,8 @@ export default grammar({
     // `clone`, `send`, and `suspends` or `nowait`, comma-separated in any
     // order, e.g. `fn[once, suspends](i64) -> i64` or `fn[send, nowait]()`.
     // Only `var` is reserved elsewhere.
-    callable_capabilities: $ => seq('[', sep1(choice('var', 'once', 'clone', 'send', 'suspends', 'nowait'), ','), ']'),
+    // @sync:callable_qualifiers
+    callable_capabilities: $ => seq('[', sep1(choice('var', 'clone', 'nowait', 'once', 'send', 'suspends'), ','), ']'),
 
     // *const T / *mut T — raw pointer types. Real but FFI/unsafe-scoped; *var T is legacy and rejected.
     pointer_type: $ => seq('*', choice('const', 'mut'), $._type),
@@ -1579,9 +1583,8 @@ export default grammar({
       field('body', $.block),
     ),
 
-    // `with k: v, ... { }` and `with (k: v, ...) { }` attach caller metadata
-    // under `MetaKey<T>` constants to every call inside the block
-    // (HEW-SPEC-2026 §2.1.4). Both spellings parse to one node.
+    // Parentheses separate metadata values, including record literals,
+    // from the body of the scope.
     with_expression: $ => seq(
       'with',
       '(', sep1($.meta_binding, ','), optional(','), ')',

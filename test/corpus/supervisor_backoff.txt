@@ -48,8 +48,10 @@ fn main() {
     (supervisor_field
       (supervisor_strategy_value))
     (supervisor_field
-      (integer_literal)
-      (duration_literal))
+      (expression
+        (integer_literal))
+      (expression
+        (duration_literal)))
     (supervisor_field
       (expression
         (method_call_expression

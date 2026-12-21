@@ -223,7 +223,7 @@ fn main() {
     let once = 1;
     let suspends = once + 1;
     x.capture();
-    y.race();
+    y.send();
 }
 
 --------------------------------------------------------------------------------
@@ -551,7 +551,8 @@ actor Gate {
         (string_literal
           (string_content))))
     (mailbox_declaration
-      (integer_literal))))
+      (expression
+        (integer_literal)))))
 
 ================================================================================
 Machine members use declaration terminators and typed emits
@@ -830,8 +831,10 @@ supervisor Tree {
     (supervisor_field
       (supervisor_strategy_value))
     (supervisor_field
-      (integer_literal)
-      (duration_literal))
+      (expression
+        (integer_literal))
+      (expression
+        (duration_literal)))
     (child_spec
       (identifier)
       (identifier)

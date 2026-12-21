@@ -1,0 +1,39 @@
+#[open] #[wire] pub enum Event { Tick; }
+//^^^ attribute
+//        ^^^^ attribute
+#[nowait]
+//^^^^^^ attribute
+fn allow(check: fn[nowait, send](PeerInfo) -> bool) {}
+//                 ^^^^^^ keyword
+//                         ^^^^ keyword
+actor Source {
+    mailbox {
+        capacity: burst * 2;
+//      ^^^^^^^^ keyword
+        waiters: 0;
+//      ^^^^^^^ keyword
+        overflow: coalesce(id);
+//      ^^^^^^^^ keyword
+//                ^^^^^^^^ constant.builtin
+        fallback: drop_new;
+//      ^^^^^^^^ keyword
+//                ^^^^^^^^ constant.builtin
+    }
+    receive gen fn rows() -> i64 fails ReadError { yield 1; }
+//  ^^^^^^^ keyword
+//          ^^^ keyword
+//                 ^^^^ function.method
+//                               ^^^^^ keyword
+}
+actor Firehose { mailbox unbounded; }
+//                       ^^^^^^^^^ constant.builtin
+supervisor Farm {
+    children workers: Worker count: 2 max: 4;
+//  ^^^^^^^^ keyword
+//                           ^^^^^ keyword
+//                                    ^^^ keyword
+}
+fn read() {
+    with (TENANT: 42) { store.read(); }
+//  ^^^^ keyword.control
+}
