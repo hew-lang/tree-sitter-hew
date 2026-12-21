@@ -1,8 +1,10 @@
 fn quoted(input: string) -> bool {
     match input {
-        re"^\"(?P<word>[^\"]+)\"$" if word != "" => true,
+        re"^\"(?P<word>[^\"]+)\"$" as m if m.word != "" => true,
 //            ^^^^^^^^^ string.regexp
 //                                 ^^ keyword
+//                                    ^ variable
+//                                      ^^ keyword
         re"\\\\" => false,
 //                  ^^^^^ boolean
         _ => false,

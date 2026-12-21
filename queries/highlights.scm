@@ -4,7 +4,7 @@
 [
   "fn" "let" "var" "const" "mut" "pub" "return" "if" "else" "match" "for" "while"
   "loop" "break" "continue" "in" "spawn" "await" "select"
-  "import" "extern" "gen" "yield" "scope" "with" "move" "fork"
+  "import" "extern" "gen" "yield" "scope" "move" "fork"
   "type" "where" "dyn" "unsafe" "defer" "macro"
   "init" "child" "children" "restart" "wired_to"
   "package" "after"
@@ -12,6 +12,9 @@
 ] @keyword
 
 (select_arm "from" @keyword)
+(with_expression "with" @keyword.control)
+(mailbox_declaration "unbounded" @constant.builtin)
+(mailbox_field ["capacity" "waiters" "overflow" "fallback"] @keyword)
 
 ; `clone <operand>` — the eager copy-on-write cost operation (a contextual
 ; prefix operator, not a reserved word). The grammar only builds a
@@ -19,7 +22,7 @@
 ; anonymous token here never touches `x.clone()`, `fn clone()`, or `clone(args)`,
 ; where `clone` stays an ordinary identifier.
 (clone_expression "clone" @keyword.operator)
-(callable_capabilities ["var" "once" "clone" "send" "suspends" "nowait"] @keyword)
+(callable_capabilities ["var" "clone" "nowait" "once" "send" "suspends"] @keyword)
 (trait_method_effect "suspends" @keyword)
 (failure_return "fails" @keyword)
 (return_error_expression "error" @keyword)
@@ -49,7 +52,7 @@
 [
   "state" "on" "when"
   "events" "emits" "reenter" "entry" "exit" "emit" "initial"
-  "mailbox" "waiters" "unbounded" "overflow" "strategy" "intensity" "within"
+  "mailbox" "strategy" "intensity" "within"
 ] @keyword
 
 (machine_state "final" @keyword)
@@ -58,7 +61,7 @@
 (machine_transition ["history" "completion" "always"] @keyword)
 
 [
-  "block" "drop_new" "drop_old" "fail" "coalesce" "fallback"
+  "block" "drop_new" "drop_old" "fail" "coalesce"
 ] @constant.builtin
 
 [

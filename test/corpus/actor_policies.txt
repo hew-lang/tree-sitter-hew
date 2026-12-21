@@ -1,0 +1,221 @@
+==================
+Open enums, callable qualifiers and fallible actor generators
+==================
+
+#[open] #[wire] pub enum Event { Tick; }
+#[nowait]
+fn allow(check: fn[nowait, send](PeerInfo) -> bool) {}
+actor Source {
+    receive gen fn rows() -> i64 fails ReadError { yield 1; }
+    receive gen fn events() fails ReadError { yield (); }
+}
+
+---
+
+(source_file
+  (attribute
+    (identifier))
+  (attribute
+    (identifier))
+  (visibility)
+  (enum_declaration
+    (identifier)
+    (enum_body
+      (variant
+        (identifier))))
+  (attribute
+    (identifier))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (function_type
+          (callable_capabilities)
+          (identifier)
+          (return_type
+            (primitive_type)))))
+    (block))
+  (actor_declaration
+    (identifier)
+    (receive_gen_function
+      (identifier)
+      (primitive_type)
+      (failure_return
+        (identifier))
+      (block
+        (expression_statement
+          (expression
+            (yield_expression
+              (expression
+                (integer_literal)))))))
+    (receive_gen_function
+      (identifier)
+      (failure_return
+        (identifier))
+      (block
+        (expression_statement
+          (expression
+            (yield_expression
+              (expression
+                (unit_expression)))))))))
+
+==================
+Supervisor bounds and set member creation
+==================
+
+supervisor Farm(size: i64, grace: duration) {
+    intensity: size + 1 within 2 * grace;
+    children workers: Worker count: size - 1 max: size * 2 stop: 2 * grace;
+}
+fn start(farm: Farm) { let next = spawn farm.workers { id: 1 }; }
+
+---
+
+(source_file
+  (supervisor_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (supervisor_field
+      (expression
+        (binary_expression
+          (expression
+            (identifier))
+          (expression
+            (integer_literal))))
+      (expression
+        (binary_expression
+          (expression
+            (integer_literal))
+          (expression
+            (identifier)))))
+    (child_spec
+      (identifier)
+      (identifier)
+      (child_clause
+        (expression
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (integer_literal)))))
+      (child_clause
+        (expression
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (integer_literal)))))
+      (child_clause
+        (expression
+          (binary_expression
+            (expression
+              (integer_literal))
+            (expression
+              (identifier)))))))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (identifier)))
+    (block
+      (let_statement
+        (pattern
+          (identifier))
+        (expression
+          (spawn_expression
+            (actor_spawn
+              (scoped_type
+                (identifier)
+                (identifier))
+              (spawn_keys
+                (field_initializer
+                  (identifier)
+                  (expression
+                    (integer_literal)))))))))))
+
+==================
+Bind regex captures before the arm guard
+==================
+
+fn check(s: string) -> bool {
+    match s {
+        re"(?P<word>.+)" as m if m.word != "" => true,
+        _ => false,
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (return_type
+      (primitive_type))
+    (block
+      (match_statement
+        (match_expression
+          (expression
+            (identifier))
+          (match_arm
+            (pattern
+              (regex_pattern
+                (regex_literal)
+                (identifier)))
+            (expression
+              (binary_expression
+                (expression
+                  (field_expression
+                    (expression
+                      (identifier))
+                    (identifier)))
+                (expression
+                  (string_literal))))
+            (expression
+              (boolean_literal)))
+          (match_arm
+            (pattern)
+            (expression
+              (boolean_literal))))))))
+
+==================
+Reject retired race expressions
+:error
+==================
+
+fn main() { let result = race [a()]; }
+
+---
+
+
+
+==================
+Reject retired pool declarations
+:error
+==================
+
+supervisor Farm { pool workers: Worker count: 2; }
+
+---
+
+
+
+==================
+Reject retired supervisor strategy
+:error
+==================
+
+supervisor Farm { strategy: simple_one_for_one; }
+
+---

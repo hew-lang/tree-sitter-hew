@@ -3,23 +3,67 @@ Mailbox queue and waiter bounds
 ==================
 
 actor Worker {
-    mailbox 256 waiters 32 overflow block;
+    mailbox {
+        capacity: burst * 2;
+        waiters: burst + 1;
+        overflow: coalesce(id);
+        fallback: drop_new;
+    }
 }
-
-actor Firehose {
-    mailbox unbounded;
-}
+actor Buffered { mailbox burst + 2; }
+actor Firehose { mailbox unbounded; }
 
 ---
 
 (source_file
   (actor_declaration
-    name: (identifier)
+    (identifier)
     (mailbox_declaration
-      capacity: (integer_literal)
-      waiters: (integer_literal)
-      (overflow_policy
-        (overflow_kind))))
+      (mailbox_field
+        (expression
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (integer_literal)))))
+      (mailbox_field
+        (expression
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (integer_literal)))))
+      (mailbox_field
+        (overflow_kind
+          (identifier)))
+      (mailbox_field)))
   (actor_declaration
-    name: (identifier)
+    (identifier)
+    (mailbox_declaration
+      (expression
+        (binary_expression
+          (expression
+            (identifier))
+          (expression
+            (integer_literal))))))
+  (actor_declaration
+    (identifier)
     (mailbox_declaration)))
+
+==================
+Reject positional mailbox options
+:error
+==================
+
+actor Worker { mailbox 256 waiters 32 overflow block; }
+
+---
+
+==================
+Reject blocking coalescing fallback
+:error
+==================
+
+actor Worker { mailbox { capacity: 10; overflow: coalesce(id); fallback: block; } }
+
+---
