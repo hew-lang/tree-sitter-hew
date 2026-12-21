@@ -3,7 +3,7 @@ With metadata scopes
 ================================================================================
 
 fn main() {
-    with TENANT: 42, auth.REGION: "eu" {
+    with (TENANT: 42, auth.REGION: "eu") {
         store.read();
     }
     let r = with (TENANT: t,) { store.read() };
@@ -49,3 +49,16 @@ fn main() {
                   (method_call_expression
                     object: (identifier)
                     method: (identifier)))))))))))
+
+================================================================================
+Retired bare metadata scope fails
+:error
+================================================================================
+
+fn main() {
+    with TENANT: 42 {
+        store.read();
+    }
+}
+
+--------------------------------------------------------------------------------

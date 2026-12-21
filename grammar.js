@@ -1584,10 +1584,7 @@ export default grammar({
     // (HEW-SPEC-2026 §2.1.4). Both spellings parse to one node.
     with_expression: $ => seq(
       'with',
-      choice(
-        seq('(', sep1($.meta_binding, ','), optional(','), ')'),
-        sep1($.meta_binding, ','),
-      ),
+      '(', sep1($.meta_binding, ','), optional(','), ')',
       field('body', $.block),
     ),
 
