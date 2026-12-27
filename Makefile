@@ -116,3 +116,8 @@ test-active-corpus:
 	bash scripts/check-active-corpus.sh
 
 .PHONY: all install uninstall clean test test-active-corpus
+
+# What CI runs. Run it before pushing.
+.PHONY: preflight
+preflight:
+	npx --yes "tree-sitter-cli@$$(node -p 'require("./package.json").devDependencies["tree-sitter-cli"]')" test
