@@ -28,7 +28,7 @@
 (return_error_expression "error" @keyword)
 (defer_statement "err" @keyword)
 (child_clause ["count" "max" "stop" "backoff"] @keyword)
-(wire_attribute ["repeated" "since"] @keyword)
+(wire_attribute "repeated" @keyword)
 (supervisor_field "backoff" @keyword)
 
 "receive" @keyword
