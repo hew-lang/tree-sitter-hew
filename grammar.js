@@ -332,11 +332,10 @@ export default grammar({
 
     // @sync:wire_attributes — per-field modifiers on a `#[wire] type` field
     // (hew-parser wire.rs:53-117). `optional`/`deprecated` are real keyword
-    // tokens; `repeated`/`since`/`json`/`yaml`/`json_name`/`yaml_name` are
+    // tokens; `repeated`/`json`/`yaml`/`json_name`/`yaml_name` are
     // contextual identifiers recognised only in wire-field modifier position.
     wire_attribute: $ => choice(
       'optional', 'deprecated', 'repeated',
-      seq('since', $.integer_literal),
       seq('json', '(', $.string_literal, ')'),
       seq('yaml', '(', $.string_literal, ')'),
       seq('json_name', '=', $.string_literal),

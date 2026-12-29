@@ -7400,10 +7400,6 @@
       "required": false,
       "types": [
         {
-          "type": "integer_literal",
-          "named": true
-        },
-        {
           "type": "string_literal",
           "named": true
         }
@@ -8143,10 +8139,6 @@
   },
   {
     "type": "simple_one_for_one",
-    "named": false
-  },
-  {
-    "type": "since",
     "named": false
   },
   {

@@ -1,10 +1,9 @@
 #[wire]
 type Reading {
-    values: i64 @1 repeated since 2;
+    values: i64 @1 repeated;
 //                 ^^^^^^^^ keyword
-//                          ^^^^^ keyword
 }
 
-fn since(repeated: i64) -> i64 { repeated }
+fn total(repeated: i64) -> i64 { repeated }
 // ^^^^^ function
 //       ^^^^^^^^ variable.parameter
